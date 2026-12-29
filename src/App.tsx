@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router";
-import HomePage from "./pages/homePage";
-import About from "./pages/about";
-import Store from "./pages/store";
+import HomePage from "./pages/HomePage";
+import About from "./pages/About";
+import Store from "./pages/Store";
 import LayOut from "./components/LayOut.tsx";
 function App() {
   return (
