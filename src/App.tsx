@@ -8,7 +8,8 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/store" element={<Store />} />
-      <Route path="/About" element={<About />} />
+      <Route path="/about" element={<About />} />
+      <Route path="*" element={<h1>Page not found</h1>} />
     </Routes>
   );
 }
