@@ -6,12 +6,57 @@ export default function Store() {
   const [carAmount, setCarAmount] = useState(0);
   const [bookAmount, setBookAmount] = useState(0);
 
+  function handleComputerAdd() {
+    setComputerAmount((prev) => prev + 1);
+  }
+  function handleComputerdecrease() {
+    setComputerAmount((prev) => prev - 1);
+  }
+  function handleBananaAdd() {
+    setBananaAmount((prev) => prev + 1);
+  }
+  function handleBananaDecrease() {
+    setBananaAmount((prev) => prev - 1);
+  }
+  function handleCarAdd() {
+    setBananaAmount((prev) => prev + 1);
+  }
+  function handleCarDecrease() {
+    setCarAmount((prev) => prev - 1);
+  }
+  function handleBookAdd() {
+    setCarAmount((prev) => prev + 1);
+  }
+  function handleBookDecrease() {
+    setBookAmount((prev) => prev - 1);
+  }
+
   return (
     <div className="flex flex-wrap gap-10 mx-[150px] ">
-      <Description image="/computer.png" name={"Computer"} price={10} />
-      <Description image="/banana.png" name={"banana"} price={20} />
-      <Description image="/car.png" name={"car"} price={30} />
-      <Description image="/book.png" name={"book"} price={5} />
+      <Description
+        image="/computer.png"
+        name={"Computer"}
+        price={10}
+        OnAddToCart={handleComputerAdd}
+      />
+      <Description
+        image="/banana.png"
+        name={"banana"}
+        price={20}
+        OnAddToCart={handleBananaAdd}
+      />
+      <Description
+        image="/car.png"
+        name={"car"}
+        price={30}
+        OnAddToCart={handleCarAdd}
+      />
+      <Description
+        image="/book.png"
+        name={"book"}
+        price={5}
+        OnAddToCart={handleBookAdd}
+      />
     </div>
   );
 }
@@ -19,9 +64,10 @@ type descriptionprops = {
   image: string;
   name: string;
   price: number;
+  OnAddToCart: () => void;
 };
 
-function Description({ image, name, price }: descriptionprops) {
+function Description({ image, name, price, OnAddToCart }: descriptionprops) {
   return (
     <div className="flex flex-col gap-5 min-w-[300px] shadow-md py-5 bg-white ">
       <img src={image} className="w-[300px] h-[300px]" />
