@@ -8,6 +8,7 @@ export default function Store() {
 
   function handleComputerAdd() {
     setComputerAmount((prev) => prev + 1);
+    console.log(1);
   }
   function handleComputerdecrease() {
     setComputerAmount((prev) => prev - 1);
@@ -19,13 +20,13 @@ export default function Store() {
     setBananaAmount((prev) => prev - 1);
   }
   function handleCarAdd() {
-    setBananaAmount((prev) => prev + 1);
+    setCarAmount((prev) => prev + 1);
   }
   function handleCarDecrease() {
     setCarAmount((prev) => prev - 1);
   }
   function handleBookAdd() {
-    setCarAmount((prev) => prev + 1);
+    setBookAmount((prev) => prev + 1);
   }
   function handleBookDecrease() {
     setBookAmount((prev) => prev - 1);
@@ -38,24 +39,28 @@ export default function Store() {
         name={"Computer"}
         price={10}
         OnAddToCart={handleComputerAdd}
+        amount={computerAmount}
       />
       <Description
         image="/banana.png"
         name={"banana"}
         price={20}
         OnAddToCart={handleBananaAdd}
+        amount={bananaAmount}
       />
       <Description
         image="/car.png"
         name={"car"}
         price={30}
         OnAddToCart={handleCarAdd}
+        amount={carAmount}
       />
       <Description
         image="/book.png"
         name={"book"}
         price={5}
         OnAddToCart={handleBookAdd}
+        amount={bookAmount}
       />
     </div>
   );
@@ -65,9 +70,16 @@ type descriptionprops = {
   name: string;
   price: number;
   OnAddToCart: () => void;
+  amount: number;
 };
 
-function Description({ image, name, price, OnAddToCart }: descriptionprops) {
+function Description({
+  image,
+  name,
+  price,
+  OnAddToCart,
+  amount,
+}: descriptionprops) {
   return (
     <div className="flex flex-col gap-5 min-w-[300px] shadow-md py-5 bg-white ">
       <img src={image} className="w-[300px] h-[300px]" />
@@ -76,12 +88,22 @@ function Description({ image, name, price, OnAddToCart }: descriptionprops) {
         <h3>${price}</h3>
       </div>
       <div className="text-center">
-        <button
-          type="submit"
-          className=" w-[260px] bg-blue-600 text-white p-1  cursor-pointer "
-        >
-          +Add to cart
-        </button>
+        {amount ? (
+          <>
+            <button className="px-1 bg-blue-600" onClick={() => OnAddToCart()}>
+              +
+            </button>
+            {amount} "in cart" <button className="px-1 bg-blue-600">-</button>
+          </>
+        ) : (
+          <button
+            type="submit"
+            className=" w-[260px] bg-blue-600 text-white p-1  cursor-pointer "
+            onClick={() => OnAddToCart()}
+          >
+            +Add to cart
+          </button>
+        )}
       </div>
     </div>
   );
