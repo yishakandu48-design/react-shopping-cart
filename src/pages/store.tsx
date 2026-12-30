@@ -39,6 +39,7 @@ export default function Store() {
         name={"Computer"}
         price={10}
         OnAddToCart={handleComputerAdd}
+        onDeleteFromCart={handleCarDecrease}
         amount={computerAmount}
       />
       <Description
@@ -46,6 +47,7 @@ export default function Store() {
         name={"banana"}
         price={20}
         OnAddToCart={handleBananaAdd}
+        onDeleteFromCart={handleBananaDecrease}
         amount={bananaAmount}
       />
       <Description
@@ -53,6 +55,7 @@ export default function Store() {
         name={"car"}
         price={30}
         OnAddToCart={handleCarAdd}
+        onDeleteFromCart={handleCarDecrease}
         amount={carAmount}
       />
       <Description
@@ -60,6 +63,7 @@ export default function Store() {
         name={"book"}
         price={5}
         OnAddToCart={handleBookAdd}
+        onDeleteFromCart={handleBookDecrease}
         amount={bookAmount}
       />
     </div>
@@ -70,6 +74,7 @@ type descriptionprops = {
   name: string;
   price: number;
   OnAddToCart: () => void;
+  onDeleteFromCart: () => void;
   amount: number;
 };
 
@@ -78,6 +83,7 @@ function Description({
   name,
   price,
   OnAddToCart,
+  onDeleteFromCart,
   amount,
 }: descriptionprops) {
   return (
@@ -93,7 +99,13 @@ function Description({
             <button className="px-1 bg-blue-600" onClick={() => OnAddToCart()}>
               +
             </button>
-            {amount} "in cart" <button className="px-1 bg-blue-600">-</button>
+            {amount} "in cart"{" "}
+            <button
+              onClick={() => onDeleteFromCart}
+              className="px-1 bg-blue-600"
+            >
+              -
+            </button>
           </>
         ) : (
           <button
