@@ -1,4 +1,11 @@
+import { useState } from "react";
+
 export default function Store() {
+  const [computerAmount, setComputerAmount] = useState(0);
+  const [bananaAmount, setBananaAmount] = useState(0);
+  const [carAmount, setCarAmount] = useState(0);
+  const [bookAmount, setBookAmount] = useState(0);
+
   return (
     <div className="flex flex-wrap gap-10 mx-[150px] ">
       <Description image="/computer.png" name={"Computer"} price={10} />
